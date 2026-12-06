@@ -1,6 +1,5 @@
 package com.smd.ticlib.module.stats;
 
-import com.smd.ticlib.core.data.TicDataAccess;
 import com.smd.ticlib.core.lifecycle.TicLifecycleContext;
 import com.smd.ticlib.core.lifecycle.TicModule;
 import com.smd.ticlib.core.nbt.TicNbt;

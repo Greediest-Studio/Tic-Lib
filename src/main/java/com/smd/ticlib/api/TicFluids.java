@@ -76,6 +76,15 @@ public final class TicFluids {
         return of(stack).drain(resource, doDrain);
     }
 
+    public static boolean consumeFluid(ItemStack stack, FluidStack resource) {
+        if (resource == null || resource.amount <= 0) {
+            return false;
+        }
+        TicFluidAccess access = of(stack);
+        return access.drain(resource, false).amount() == resource.amount
+                && access.drain(resource, true).amount() == resource.amount;
+    }
+
     @Nullable
     public static FluidStack drain(ItemStack stack, int maxDrain, boolean doDrain) {
         return of(stack).drain(maxDrain, doDrain).fluid();

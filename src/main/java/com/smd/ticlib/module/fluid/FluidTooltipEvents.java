@@ -1,5 +1,6 @@
 package com.smd.ticlib.module.fluid;
 
+import com.smd.ticlib.api.TicFluids;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.fluids.FluidStack;
@@ -15,15 +16,16 @@ public final class FluidTooltipEvents {
     @SubscribeEvent
     public void addTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
-        if (!FluidModule.INSTANCE.hasTank(stack)) {
+        if (stack.getCount() != 1) {
             return;
         }
-        int capacity = FluidModule.INSTANCE.getCapacity(stack);
-        FluidStack fluid = FluidModule.INSTANCE.getFluid(stack);
-        if (fluid == null) {
-            event.getToolTip().add("Tank: 0 / " + capacity + " mB");
-        } else {
-            event.getToolTip().add(fluid.getLocalizedName() + ": " + fluid.amount + " / " + capacity + " mB");
+        for (TicFluidTankView tank : TicFluids.getTanks(stack)) {
+            FluidStack fluid = tank.fluid();
+            String label = fluid == null ? "Tank" : fluid.getLocalizedName();
+            if (tank.kind() == TicFluidTankKind.MODIFIER) {
+                label = tank.id() + " (" + label + ")";
+            }
+            event.getToolTip().add(label + ": " + (fluid == null ? 0 : fluid.amount) + " / " + tank.capacity() + " mB");
         }
     }
 }

@@ -5,8 +5,6 @@ import com.smd.ticlib.api.TicFluids;
 import com.smd.ticlib.api.TicItems;
 import com.smd.ticlib.api.TicStats;
 import com.smd.ticlib.api.TicTraits;
-import com.smd.ticlib.module.fluid.TicFluidAccess;
-import com.smd.ticlib.module.fluid.TicFluidOperationResult;
 import crafttweaker.annotations.ZenRegister;
 import crafttweaker.api.entity.IEntityEquipmentSlot;
 import crafttweaker.api.item.IItemStack;
@@ -18,6 +16,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
+
+import java.util.Arrays;
 
 @ZenClass("mods.ticlib.TicTool")
 @ZenRegister
@@ -181,15 +181,32 @@ public final class TicTool {
 
     @ZenMethod
     public static int fillFluid(IItemStack stack, String fluidName, int amount, boolean doFill) {
+        FluidStack resource = fluidRequest(fluidName, amount);
+        return resource == null ? 0 : TicFluids.fill(toMutableStack(stack), resource, doFill);
+    }
+
+    @ZenMethod
+    public static int drainFluid(IItemStack stack, String fluidName, int amount, boolean doDrain) {
+        FluidStack resource = fluidRequest(fluidName, amount);
+        return resource == null ? 0 : TicFluids.drainDetailed(toMutableStack(stack), resource, doDrain).amount();
+    }
+
+    @ZenMethod
+    public static boolean consumeFluid(IItemStack stack, String fluidName, int amount) {
+        return TicFluids.consumeFluid(toMutableStack(stack), fluidRequest(fluidName, amount));
+    }
+
+    @ZenMethod
+    public static TicTankInfo[] getFluidTanks(IItemStack stack) {
+        return Arrays.stream(TicFluids.getTanks(toStackCopy(stack))).map(TicTankInfo::new).toArray(TicTankInfo[]::new);
+    }
+
+    private static FluidStack fluidRequest(String fluidName, int amount) {
         if (fluidName == null || fluidName.trim().isEmpty() || amount <= 0) {
-            return 0;
+            return null;
         }
         net.minecraftforge.fluids.Fluid fluid = net.minecraftforge.fluids.FluidRegistry.getFluid(fluidName);
-        if (fluid == null) {
-            return 0;
-        }
-        TicFluidOperationResult result = TicFluids.of(toMutableStack(stack)).fill(new FluidStack(fluid, amount), doFill);
-        return result.amount();
+        return fluid == null ? null : new FluidStack(fluid, amount);
     }
 
     @ZenMethod

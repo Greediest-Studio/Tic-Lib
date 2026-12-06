@@ -162,6 +162,7 @@ TicFluids.fillDetailed(stack, fluid, doFill);
 TicFluids.drain(stack, fluid, doDrain);
 TicFluids.drain(stack, maxDrain, doDrain);
 TicFluids.drainDetailed(stack, fluid, doDrain);
+TicFluids.consumeFluid(stack, fluid);
 TicFluids.drainDetailed(stack, maxDrain, doDrain);
 TicFluids.interactWithFluidHandler(player, hand, world, pos, side);
 ```

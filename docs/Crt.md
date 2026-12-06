@@ -100,9 +100,22 @@ TicTool.getFluidAmount(stack as IItemStack) as int
 TicTool.getFluidName(stack as IItemStack) as string
 TicTool.clearFluid(stack as IItemStack) as bool
 TicTool.fillFluid(stack as IItemStack, fluidName as string, amount as int, doFill as bool) as int
+TicTool.drainFluid(stack as IItemStack, fluidName as string, amount as int, doDrain as bool) as int
+TicTool.consumeFluid(stack as IItemStack, fluidName as string, amount as int) as bool
+TicTool.getFluidTanks(stack as IItemStack) as mods.ticlib.TicTankInfo[]
 ```
 
 流体规则：
+
+- `getFluidTanks` 返回主槽和词条槽的只读快照；每项提供 `id`、`capacity`、`amount`、`fluidName`。空槽的流体名为 `""`，无槽时数组为空。物品提示逐槽显示存量和容量。
+- `getFluidCapacity/getFluidAmount/getFluidName/clearFluid` 仍仅作用于主槽。`drainFluid` 与填充一样，先操作主槽，再操作词条槽，返回实际可转移量（mB）。
+- 词条消耗固定用量时使用 `consumeFluid`：足量才扣除并返回 `true`，不足、流体名无效或用量非正时返回 `false`。自定义词条槽须保证模拟不修改状态，且相同状态下模拟量与实际排出量一致。
+
+```zenscript
+if (TicTool.consumeFluid(stack, "water", 50)) {
+    // 在这里触发词条效果
+}
+```
 
 - 支持 TiC 工具和 ConArm 盔甲。
 - 主 tank 容量大于 0，或 modifier 提供 tank 时，物品会暴露 Forge `FLUID_HANDLER_ITEM_CAPABILITY`。
