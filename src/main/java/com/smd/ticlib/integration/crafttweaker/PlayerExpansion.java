@@ -33,6 +33,11 @@ public final class PlayerExpansion {
     }
 
     @ZenMethod
+    public static int[] getArmorTraitSlots(IPlayer player, String traitId) {
+        return TicArmor.getArmorTraitSlots(toPlayer(player), traitId);
+    }
+
+    @ZenMethod
     public static int hasTraitAmount(IPlayer player, String traitId) {
         return TicArmor.hasTraitAmount(toPlayer(player), traitId);
     }

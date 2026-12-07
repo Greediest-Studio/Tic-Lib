@@ -137,6 +137,21 @@ public final class ArmorTraitCacheModule {
         return count;
     }
 
+    public int[] getArmorTraitSlots(EntityPlayer player, String traitId) {
+        ArmorTraitSnapshot snapshot = getSnapshot(player);
+        if (traitId == null || !snapshot.allTraitSet.contains(traitId)) {
+            return new int[0];
+        }
+        int[] slots = new int[ARMOR_SLOTS.length];
+        int count = 0;
+        for (int index = ARMOR_SLOTS.length - 1; index >= 0; index--) {
+            if (snapshot.slotTraitSets[index].contains(traitId)) {
+                slots[count++] = ARMOR_SLOTS[index].getIndex();
+            }
+        }
+        return count == slots.length ? slots : Arrays.copyOf(slots, count);
+    }
+
     private ArmorTraitSnapshot buildSnapshot(EntityPlayer player) {
         String[][] slotTraits = new String[ARMOR_SLOTS.length][];
         Set<String>[] slotTraitSets = new Set[ARMOR_SLOTS.length];

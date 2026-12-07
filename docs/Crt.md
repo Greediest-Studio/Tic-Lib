@@ -129,6 +129,7 @@ TicTool.getArmorTraits(player as IPlayer) as string[]
 TicTool.getArmorSlotTraits(player as IPlayer, slotName as string) as string[]
 TicTool.hasArmorTrait(player as IPlayer, traitId as string) as bool
 TicTool.hasArmorSlotTrait(player as IPlayer, slotName as string, traitId as string) as bool
+TicTool.getArmorTraitSlots(player as IPlayer, traitId as string) as int[]
 TicTool.refreshArmorCache(player as IPlayer) as bool
 ```
 
@@ -191,6 +192,7 @@ player.getArmorTraits() as string[]
 player.getArmorSlotTraits(slotName as string) as string[]
 player.hasArmorTrait(traitId as string) as bool
 player.hasArmorSlotTrait(slotName as string, traitId as string) as bool
+player.getArmorTraitSlots(traitId as string) as int[] // armorInventory indices: feet=0, legs=1, chest=2, head=3
 player.refreshArmorCache() as bool
 ```
 
