@@ -219,6 +219,11 @@ public final class FluidHandler implements IFluidHandlerItem {
             IModifier modifier = TinkerRegistry.getModifier(modifierTag.getString("identifier"));
             if (modifier instanceof TicFluidTankProvider) {
                 providers.add(new ModifierProvider((TicFluidTankProvider) modifier, modifierTag));
+            } else {
+                TraitTank provider = TraitTank.lookup(modifierTag.getString("identifier"));
+                if (provider != null) {
+                    providers.add(new ModifierProvider(provider, modifierTag));
+                }
             }
         }
         return providers;

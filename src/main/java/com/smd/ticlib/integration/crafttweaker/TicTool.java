@@ -23,6 +23,11 @@ import java.util.Arrays;
 @ZenRegister
 public final class TicTool {
 
+    @ZenMethod
+    public static boolean registerTraitFluidTank(String traitId, int capacity) {
+        return com.smd.ticlib.module.fluid.TraitTank.register(traitId, capacity);
+    }
+
     private TicTool() {
     }
 
